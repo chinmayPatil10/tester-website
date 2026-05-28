@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tester — Production-ready tests for any codebase, one command</title>
+  <meta name="description" content="Tester is a local-first QA framework that analyzes your codebase with your own LLM and generates production-ready tests for jest, vitest, and mocha. Your code never leaves your machine." />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tester — Production-ready tests, one command" />
+  <meta property="og:description" content="Generate production-ready tests for any codebase with a single command, powered by your own LLM. Local-first and privacy-safe." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ====================================================== HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Tester home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        Tester
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--ghost" href="https://github.com/" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.18a11 11 0 0 1 5.83 0c2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.08.78 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn--primary" href="#get-started">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ==================================================== HERO -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><span class="dot" aria-hidden="true"></span> Local-first · Bring your own LLM</span>
+          <h1 id="hero-title">Production-ready tests for <span class="grad">any codebase</span>. One command.</h1>
+          <p class="hero-lead">
+            Tester analyzes your project with the LLM you already use and writes real test
+            suites — jest, vitest, or mocha — straight to your repo. No boilerplate, no
+            babysitting, and your code never leaves your machine.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="#get-started">
+              Get started
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+          </div>
+          <div class="hero-meta">
+            <span>Works with</span>
+            <span class="frameworks">
+              <span class="chip">vitest</span>
+              <span class="chip">jest</span>
+              <span class="chip">mocha</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Claude, GPT &amp; more</span>
+          </div>
+        </div>
+
+        <!-- Terminal mockup: communicates the whole flow at a glance -->
+        <div class="terminal" role="img" aria-label="Terminal showing 'npx tester init' followed by 'npx tester generate', which analyzes 42 files, writes 27 tests across three files, raises coverage from 41 percent to 68 percent, and modifies 0 files.">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-dots"><i></i><i></i><i></i></span>
+            <span class="terminal-title">~/acme-api — tester</span>
+          </div>
+<pre class="terminal-body" aria-hidden="true"><span class="l-cmd">npx tester init</span>
+<span class="ok">✔</span> Test framework        <span class="hl">vitest</span>
+<span class="ok">✔</span> LLM provider          <span class="hl">claude</span> <span class="dim">(your key)</span>
+<span class="ok">✔</span> Coverage target       <span class="hl">70%</span>
+<span class="ok">✔</span> Wrote <span class="hl">tester.config.json</span>
+
+<span class="l-cmd">npx tester generate</span>
+<span class="dim">⠿ Analyzing 42 files…</span>
+<span class="ok">✔</span> src/auth/session.ts   <span class="arrow">→</span> session.test.ts   <span class="dim">12 tests</span>
+<span class="ok">✔</span> src/api/orders.ts     <span class="arrow">→</span> orders.test.ts     <span class="dim"> 9 tests</span>
+<span class="ok">✔</span> src/lib/format.ts     <span class="arrow">→</span> format.test.ts     <span class="dim"> 6 tests</span>
+
+<span class="summary">Coverage 41% → 68%   ·   27 tests written   ·   0 files modified</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= PROBLEM -->
+    <section class="section section--tight container" aria-labelledby="problem-title">
+      <div class="section-head center">
+        <span class="eyebrow">The problem</span>
+        <h2 class="section-title" id="problem-title">Tests are the work nobody has time for</h2>
+        <p class="section-lead">
+          Writing tests is repetitive, easy to skip, and the first thing to slip when a
+          deadline looms. So coverage drifts, edge cases go untested, and confidence erodes.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Slow and repetitive</h3>
+          <p>Hand-writing suites for every module eats hours that could go to shipping features.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13M3 12h9M3 17h13"/><path d="m17 9 4 3-4 3"/></svg></div>
+          <h3>Always out of date</h3>
+          <p>Code moves faster than its tests. Suites rot, and stale tests are worse than none.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <h3>Full of blind spots</h3>
+          <p>Edge cases and integration paths get missed — exactly where bugs love to hide.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================== HOW IT WORKS -->
+    <section class="section container" id="how" aria-labelledby="how-title">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2 class="section-title" id="how-title">From zero to a real test suite in three steps</h2>
+        <p class="section-lead">Install once, point it at your LLM, and generate. Everything runs locally on your machine.</p>
+      </div>
+      <ol class="steps">
+        <li class="step card">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Initialize</h3>
+          <p>Answer a few questions — framework, LLM provider, coverage target — or commit a <code>tester.config.json</code> for your team and CI.</p>
+          <code>npx tester init</code>
+        </li>
+        <li class="step card">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Analyze</h3>
+          <p>Tester parses your JavaScript and TypeScript, maps modules and entry points, and finds the gaps in your current coverage.</p>
+          <code>npx tester analyze</code>
+        </li>
+        <li class="step card">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Generate</h3>
+          <p>Your LLM writes production-ready test files straight into your repo. You review, tweak, and commit — nothing is touched without you.</p>
+          <code>npx tester generate</code>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================================================= FEATURES -->
+    <section class="section container" id="features" aria-labelledby="features-title">
+      <div class="section-head center">
+        <span class="eyebrow">Features</span>
+        <h2 class="section-title" id="features-title">Everything you need to close the coverage gap</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/><path d="M3 4v16"/><path d="M21 4v16"/></svg></div>
+          <h3>Codebase analyzer</h3>
+          <p>Parses JS/TS into an AST to understand structure, dependencies, and untested paths before a single test is written.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 4 2 7h10c0-3 2-4 2-7a7 7 0 0 0-7-7Z"/><path d="M9 21h6"/></svg></div>
+          <h3>Bring your own LLM</h3>
+          <p>Use the key you already have — Claude, GPT, or others. You pay your provider directly, and we never proxy your code.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Multi-framework output</h3>
+          <p>Generates idiomatic suites for vitest, jest, and mocha — matching your project's conventions, not a generic template.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+          <h3>Coverage gap insights</h3>
+          <p>See exactly which branches and modules are untested, and watch coverage climb as you accept generated suites.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <h3>Smart suggestions</h3>
+          <p>Flags missing edge cases and recommends small refactors that make your code easier to test in the first place.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m6 9 3 2.5L6 14"/><path d="M11 14h5"/></svg></div>
+          <h3>CLI &amp; dashboard</h3>
+          <p>Drive everything from the terminal, or open the dashboard to browse generated tests, gaps, and suggestions visually.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================= PRIVACY -->
+    <section class="section container" id="privacy" aria-labelledby="privacy-title">
+      <div class="section-head center">
+        <span class="eyebrow">Local-first by design</span>
+        <h2 class="section-title" id="privacy-title">Your code never leaves your machine</h2>
+        <p class="section-lead">
+          Analysis and generation run locally with your own LLM key. We don't store, proxy,
+          or train on your source — privacy and cost stay in your control.
+        </p>
+      </div>
+      <div class="privacy">
+        <div class="list-box">
+          <h3><span class="mark mark--do" aria-hidden="true">✓</span> What Tester does</h3>
+          <ul>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span><strong>Analyzes</strong> your existing code locally to map structure and gaps.</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span><strong>Generates</strong> real test files — <code>session.test.ts</code>, <code>orders.spec.js</code>, and more.</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span><strong>Suggests</strong> extra tests and edge cases via CLI and dashboard.</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span><strong>Recommends</strong> small changes that improve testability.</span></li>
+          </ul>
+        </div>
+        <div class="list-box">
+          <h3><span class="mark mark--dont" aria-hidden="true">✕</span> What it never does</h3>
+          <ul>
+            <li><span class="mark mark--dont" aria-hidden="true">✕</span><span><strong>Modify</strong> your application code or logic.</span></li>
+            <li><span class="mark mark--dont" aria-hidden="true">✕</span><span><strong>Store</strong> your source or test data on our servers.</span></li>
+            <li><span class="mark mark--dont" aria-hidden="true">✕</span><span><strong>Proxy</strong> your code through our cloud to reach the LLM.</span></li>
+            <li><span class="mark mark--dont" aria-hidden="true">✕</span><span><strong>Lock you in</strong> — generated tests are plain files you own.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= PRICING -->
+    <section class="section container" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head center">
+        <span class="eyebrow">Pricing</span>
+        <h2 class="section-title" id="pricing-title">Start free. Scale when you're ready.</h2>
+        <p class="section-lead">You bring your own LLM key, so you only ever pay your provider for usage. Plans below land at launch.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="card price-card">
+          <div class="price-name"><h3>Free</h3></div>
+          <div class="price-tag"><span class="amount">$0</span><span class="per">/ forever</span></div>
+          <ul>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Up to 5 projects</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>100 test generations / month</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>CLI + local dashboard</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Bring your own LLM key</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="#get-started">Get started</a>
+        </article>
+
+        <article class="card price-card featured">
+          <div class="price-name"><h3>Pro</h3><span class="tag-soft">Popular</span></div>
+          <div class="price-tag"><span class="amount">$29</span><span class="per">/ month</span></div>
+          <ul>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Unlimited projects</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Unlimited generations</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Coverage history &amp; trends</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Priority suggestion engine</span></li>
+          </ul>
+          <a class="btn btn--primary" href="#get-started">Start Pro trial</a>
+        </article>
+
+        <article class="card price-card">
+          <div class="price-name"><h3>Enterprise</h3><span class="tag-soft">Custom</span></div>
+          <div class="price-tag"><span class="amount">Let's talk</span></div>
+          <ul>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>SSO &amp; team management</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Self-hosted &amp; air-gapped options</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>CI/CD integration support</span></li>
+            <li><span class="mark mark--do" aria-hidden="true">✓</span><span>Dedicated onboarding</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="#get-started">Contact us</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================= CTA -->
+    <section class="section container" id="get-started" aria-labelledby="cta-title">
+      <div class="cta-band">
+        <span class="eyebrow">Get started</span>
+        <h2 class="section-title" id="cta-title">Ship with confidence in one command</h2>
+        <p class="section-lead" style="margin-inline:auto">Install Tester, point it at your LLM, and watch your coverage climb — without ever handing over your code.</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary btn--lg" id="copyCmd" data-cmd="npx tester init" aria-label="Copy install command: npx tester init">
+            <span class="code-text" style="font-family:var(--font-mono)">npx tester init</span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </button>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/" rel="noopener">Read the docs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================= FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Tester home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            Tester
+          </a>
+          <p>A local-first QA framework that turns your LLM into production-ready test suites — for any JavaScript or TypeScript codebase.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#privacy">Privacy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="https://github.com/" rel="noopener">Documentation</a>
+            <a href="https://github.com/" rel="noopener">GitHub</a>
+            <a href="#get-started">Get started</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Tester. Built for developers who'd rather ship.</span>
+        <span>Local-first · Your code stays yours.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
